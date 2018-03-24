@@ -17,9 +17,9 @@ serialSendQ(genBuf);
 `
 
 
-#printf()
+# printf()
 Printf is appropriate for use before we get into the RTOS. Within the RTOS, its use is not recommended as it has issues being thread safe (despite saying it's thread safe). Additionally, it uses a lot of memory. 
 
 
-#serialSendln()
+# serialSendln()
 This is suitable for use outside of RTOS control, such as for printing startup messages. 
