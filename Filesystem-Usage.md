@@ -52,6 +52,6 @@ The suffixes are a single character that characterizes what's in the log. It was
 # File Content
 The data is written in files in the following format (ignore the '', spaces, and +)
 
-timestamp + | + data + '/0'
+**timestamp** + **|** + **data_21_bytes** + '**/0**'
 
 The number of characters the timestamp takes depends on the mission epoch, and can be a maximum of 10 characters (but this would take a very long time). This variable-length timestamp is why we can only guarantee a user data length of `SFU_MAX_DATA_WRITE` bytes at any time. But early on in the mission, if the timestamp only takes 4 or 5 bytes, the user could, but should not, write more than 21 characters. 
