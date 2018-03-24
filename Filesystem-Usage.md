@@ -45,8 +45,11 @@ This naming method was done to make it easy to delete files. When we need to cre
 The suffixes are a single character that characterizes what's in the log. It was kept to a single character to reduce overhead, and because we won't have very many different log types. 
 
 ### Examples:
+
 'aA' - system log from day 1
+
 'bA' - system log from day 2
+
 'dC' - some other log from day 4
 
 # File Content
