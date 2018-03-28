@@ -1,1 +1,1 @@
-[Docs on Read the Docs](http://sfusat-documents.readthedocs.io/en/latest/index.html)
+[Other documentation](http://sfusat-documents.readthedocs.io/en/latest/index.html)
