@@ -5,6 +5,8 @@ There are several functions we've implemented to print to the terminal via the U
 SerialSendQ sends text to the UART via the transmit queue. This is a safe, reliable way to send things out when your feature will be operating under RTOS control. To use, #include "sfu_uart.h" 
 `serialSendQ("hello!")`
 
+If you create a buffer and snprintf formatted data into it, you can also pass the buffer right to serialSendQ. Since queues send by copy, your data will go right in and be sent out correctly. 
+
 
 # Formatting data
 By default, serialSendQ sends out ascii characters, so sending '65' would send an A. To format data printf style, create a buffer, snprintf() your data into it to use the format specifiers, and serialSendQ the buffer out. Snprintf() will not overflow the buffer. This is a safe method to print more complex data out from tasks. To use, #include "printf.h"
