@@ -9,12 +9,13 @@ SerialSendQ sends text to the UART via the transmit queue. This is a safe, relia
 # Formatting data
 By default, serialSendQ sends out ascii characters, so sending '65' would send an A. To format data printf style, create a buffer, snprintf() your data into it to use the format specifiers, and serialSendQ the buffer out. Snprintf() will not overflow the buffer. This is a safe method to print more complex data out from tasks. To use, #include "printf.h"
 
-`char genBuf[20] = { '\0' };
+```
+char genBuf[20] = { '\0' };
 uint32_t my_int;
 my_int = 234;
 snprintf(genBuf, 20, "Hello %i", my_int);
 serialSendQ(genBuf);
-`
+```
 
 
 # printf()
