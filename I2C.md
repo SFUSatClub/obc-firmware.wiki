@@ -41,3 +41,15 @@ This all boils down to creating nice functions that do a specific function with 
 3. Now that you have that, implement a function that wraps function #1 with the mutex, and possibly gives the ability for the user to pass in a command (if your device has multiple things it can do). Also check the errors as is done in `read_temp()`.
 
 3. If your device has multiple things it can do, wrap function #2 with a function for each common use. An example would be individual functions for reading battery level and for initializing the power system. 
+
+
+## Tips
+- No need to go crazy making many separate functions. It's okay for us to pass a #defined command into a function that will send it to the device. However, if it's something we'll be doing very frequently, make a new function for it so it's obvious and clean. 
+
+- You can search for Arduino drivers for your device or type of device. While there's sometimes some questionable code out there, you can often pick up on weird device specific quirks that may not be obvious without seeing a driver implemented. 
+
+- We like #defining all magic numbers, such as device addresses, commands and register settings. Do this in your .h file if the #define should be accessible from the application. 
+
+- Think about `i2cSetCount()`
+
+- Bring up the I2C error codes into your top level (most highly abstracted function). 
