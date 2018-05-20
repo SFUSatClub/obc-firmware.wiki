@@ -10,5 +10,5 @@ There are several things to check when you think your task isn't working.
 
 5. If you've confirmed all of the steps above and it's still not working, the RTOS is probably out of heap, or you have an issue with some function your task is calling. 
 
-- RTOS heap is set in platform<name>/include/FreeRTOSConfig.h
-- `#define configTOTAL_HEAP_SIZE          ( ( size_t ) 38000 )` is the RTOS heap setting. Increase it. 
+    - RTOS heap is set in platform<name>/include/FreeRTOSConfig.h
+    - `#define configTOTAL_HEAP_SIZE          ( ( size_t ) 38000 )` is the RTOS heap setting. Increase it. 
