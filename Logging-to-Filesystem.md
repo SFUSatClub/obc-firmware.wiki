@@ -11,7 +11,7 @@ Example:
 
 `#include "sfu_task_logging.h"`
 
-`addLogItem(logtype_1, details_1);
+`addLogItem(logtype_1, details_1);`
 
 ## xLoggingQueue
 
