@@ -3,7 +3,7 @@ To log to file, use `addLogItem()`. The arguments are:
 * LogType_t - enum that specifies type of log
 * EncodedMessage_t - enum that encodes details with associated LogType_t
 
-The method `addLogItem()` will also add an item with a timestamp to the logging queue, xLoggingQueue.  
+The method `addLogItem()` will also add an item with a timestamp to xLoggingQueue.  
 
 Example: 
 
@@ -19,6 +19,6 @@ If the queue is full, `addLogItem()` returns errQUEUE_FULL and will not log the 
 
 # Logging to file system
 
-A task is started in sfu_task_main.c to automatically receive items in xLoggingQueue called . When an item is available, it is received and logged into the filesystem.
+A task is started in sfu_task_main.c to automatically receive items in xLoggingQueue. When the task finds an item available, it is received and logged into the filesystem.
 
 
