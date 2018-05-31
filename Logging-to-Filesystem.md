@@ -3,6 +3,8 @@ To log to file, use `addLogItem()`. The arguments are:
 * LogType_t - enum that specifies type of log
 * EncodedMessage_t - enum that encodes details with associated LogType_t
 
+Enums are defined in "sfu_task_logging.h".
+
 The method `addLogItem()` will also add an item with a timestamp to xLoggingQueue.  
 
 Example: 
