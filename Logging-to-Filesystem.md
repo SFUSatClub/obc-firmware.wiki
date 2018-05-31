@@ -13,7 +13,7 @@ Example:
 
 ## xLoggingQueue
 
-The number of items that the queue accepts is limited by LOGGING_QUEUE_LENGTH in sfu_task_logging.h. It is currently 20.
+The number of items that the queue accepts is limited by `LOGGING_QUEUE_LENGTH` in sfu_task_logging.h. It is currently 20.
 
 If the queue is full, `addLogItem()` returns errQUEUE_FULL and will not log the current item.
 
