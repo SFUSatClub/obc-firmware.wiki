@@ -1,4 +1,4 @@
-# How to log
+# Adding entry to logging queue
 To log to file, use `addLogItem()`. The arguments are:
 * LogType_t - enum that specifies type of log
 * EncodedMessage_t - enum encoding the details with associated LogType_t
