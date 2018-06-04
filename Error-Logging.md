@@ -24,6 +24,6 @@ If the queue is full, `addLogItem()` returns errQUEUE_FULL and will not log the 
 
 # Logging to file system
 
-A task is started in sfu_task_main.c to automatically receive items in xLoggingQueue. When the task finds an item available, it is received and logged into the filesystem.
+The task vLogToFileTask is started in sfu_task_main.c to automatically receive items from xLoggingQueue. When the task finds an item available, it is received from the queue and logged into the filesystem.
 
 
