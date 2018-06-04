@@ -1,3 +1,6 @@
+# Logging Queue Intro
+The logging queue is intended for brief error logs, equivalent to an error code. 
+
 # Adding item to logging queue
 To log to file, first use `addLogItem()` to add an item to xLoggingQueue. The arguments are:
 * LogType_t - enum that specifies type of log
