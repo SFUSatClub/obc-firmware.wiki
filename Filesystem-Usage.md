@@ -1,6 +1,6 @@
 # Writing to files
 To write to a file, use `sfu_write_fname()`. The arguments are:
-* File suffix (type), we use macros for this
+* File suffix (type), we use macros for this. Think of this as the file name or the log type. `sfu_fs_structure.h` contains the definitions. 
 * Data and optional arguments, printf style
 
 Example:
