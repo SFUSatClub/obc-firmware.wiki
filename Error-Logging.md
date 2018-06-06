@@ -6,7 +6,9 @@ To log to file, first use `addLogItem()` to add an item to xLoggingQueue. The ar
 * LogType_t - enum that specifies type of log
 * EncodedMessage_t - enum that encodes details with associated LogType_t
 
-Enums are defined in "sfu_task_logging.h".
+Enums are defined in "sfu_task_logging.h"
+
+A reference document is available here: https://docs.google.com/document/d/1VdZ2ZLdfByL5thwYg4ggyNYvPFjmcHge-LwsazGSZjg/edit?usp=sharing 
 
 The method `addLogItem()` also automatically timestamps when an item is added.  
 
