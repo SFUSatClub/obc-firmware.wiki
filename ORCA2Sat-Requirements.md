@@ -8,6 +8,10 @@ To add an unknown item, please tag it as `todo:` and wrap with [ ].
 
 Conditions or signals can be defined as all caps such as `OFF_STATE` and can be used in requirements. They must have a DR that defines them. 
 
+Headings for requirements sections are H3, which use a ### prefix.
+
+Design requirement IDs are H4, #### prefix. 
+
 -----
 
 ### Hardware
@@ -40,12 +44,39 @@ The OBC shall conform to the UVIC backplane standard and will be a single blade.
 
 ### State Handling
 
-#### OBC.STATE.1
-
+#### OBC.STATE.SAFE.1
 This is the STATE_SAFE condition.
 The following conditions will trigger entry into SAFE mode:
+- A WD_RESET
 - RTC time not incrementing
-- 
+- No command received in 2 days 
+
+#### OBC.STATE.SAFE.2
+The STATE_SAFE condition is entered automatically upon WD reset or after any power cycle of the OBC. 
+
+#### OBC.STATE.SAFE.3
+In STATE_SAFE, the following tasks will run:
+- BMS checker
+- temperature logger
+- [todo: others]
+- BEACON_TX
+
+In STATE_SAFE, the following tasks will be suspended:
+- payload operations
+- time-scheduled commands
+
+#### OBC.STATE.SAFE.4
+In STATE_SAFE, the BEACON_TX task shall be executed. BEACON_TX will do the following:
+- if power level permits, send out a standard telemetry packet 10 times with 5 seconds between packets, once every 5 minutes [todo: determine actual times]. This is used 
+
+#### OBC.STATE.SAFE.5
+STATE_SAFE can be exited into:
+
+- STATE_READY by a command from the ground
+- STATE_LOW_POWER upon battery SoC dropping below [todo: level]
+
+
+#### OBC.STATE.LP.1
 
 
 -----
@@ -70,6 +101,9 @@ The OBC shall utilize the FreeRTOS idle task hook to place itself in a lower pow
 ### General Software
 #### OBC.SW.RTOS.1
 The OBC shall run FreeRTOS version 10. Unless a critical bug fix comes out, the version will not be upgraded during the life of the project. 
+
+#### OBC.SW.WD.1
+A task with maximum priority will be created to pet the external watchdog. It will be configured to run 2x as fast as the watchdog expires, nominally. This task can be suspended in an operation known as a WD_RESET.
 
 
 ### Filesystem
@@ -98,10 +132,17 @@ The filesystem shall have a convenient, printf-style API for writing to telemetr
 The chosen filesystem library shall provide error checks and codes. 
 
 #### OBC.FS.10
-If a filesystem operation does not succeed, it shall not be reattempted. An error will be logged. A filesystem clean operation will be executed.
+If a filesystem operation does not succeed, it shall not be reattempted. An error will be logged. A filesystem clean operation will be executed. A detected failure of a filesystem clean will not trigger another filesystem clean operation (this prevents loops). 
 
 #### OBC.FS.11
-The number of failed filesystem operations will be logged. If it exceeds 5 since last hard reset, the STATE_SAFE condition will be invoked and an error will be logged.
+The number of failed filesystem operations will be logged. If it reaches 5 since last hard reset, an error will be logged. Then a WD_RESET will be invoked. 
 
-#### OBC.FS.12
-If it is detected that a filesystem clean operation returns an error, nothing will be done. This is to prevent a loop of filesystem cleaning. Repeated errors will be caught by OBC.FS.11
+
+-----
+
+### Command Handling
+#### OBC.CMD.TO.1
+Upon receiving a command from the ground, a software timer shall be reset. The timer shall have an expiry period of 2 days. If the timer expires, STATE_SAFE will be entered. 
+
+
+
