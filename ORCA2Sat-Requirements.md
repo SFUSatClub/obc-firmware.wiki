@@ -77,7 +77,9 @@ STATE_SAFE can be exited into:
 
 
 #### OBC.STATE.LP.1
-
+This is the STATE_LOW_POWER condition. The following conditions will trigger entry into this state:
+- battery SoC below 30 %
+- command from the ground
 
 -----
 
@@ -105,6 +107,17 @@ The OBC shall run FreeRTOS version 10. Unless a critical bug fix comes out, the 
 #### OBC.SW.WD.1
 A task with maximum priority will be created to pet the external watchdog. It will be configured to run 2x as fast as the watchdog expires, nominally. This task can be suspended in an operation known as a WD_RESET.
 
+#### OBC.SW.IF.1
+Interface drivers (CAN, SPI, I2C) shall be designed not to lock up. They must all have timeouts and report error codes if timeouts fail. All internal error registers will be checked in the driver functions. 
+
+#### OBC.SW.IF.2
+All interface drivers will be protected from multiple accesses by a FreeRTOS mutex. 
+
+
+#### OBC.SW.IF.3
+If upstream functions receive an error code from a driver, they must be able to continue operation. They shall log the error code and revert to default values. 
+
+----
 
 ### Filesystem
 #### OBC.FS.1
@@ -135,14 +148,38 @@ The chosen filesystem library shall provide error checks and codes.
 If a filesystem operation does not succeed, it shall not be reattempted. An error will be logged. A filesystem clean operation will be executed. A detected failure of a filesystem clean will not trigger another filesystem clean operation (this prevents loops). 
 
 #### OBC.FS.11
-The number of failed filesystem operations will be logged. If it reaches 5 since last hard reset, an error will be logged. Then a WD_RESET will be invoked. 
+The number of failed filesystem operations will be logged. If it reaches 5 since last hard reset, an attempt will be made to log the error. Then a WD_RESET will be invoked. The stdtelem error code will be set to FS_CRITICAL_ERR. 
 
 
 -----
+
+
+### Telemetry
+#### OBC.TELEM.1
+The OBC telemetry packet will consist of the following fields:
+- stdtelem_error_code
+- [todo: add other things]
+
+#### OBC.TELEM.2
+The stdtelem_error_code is a prioritized error code that is kept in context without nonvolatile memory, with the idea being that it can be invoked even if external flash is not working. 
+
+It has the following fields, with priority 10 being highest (most urgent or critical) priority
+FS_CRITICAL_ERR - 10
+
+----
+
 
 ### Command Handling
 #### OBC.CMD.TO.1
 Upon receiving a command from the ground, a software timer shall be reset. The timer shall have an expiry period of 2 days. If the timer expires, STATE_SAFE will be entered. 
 
+#### OBC.CMD.FS.1
+WIPE_AND_RESET command shall completely erase all nonvolatile memory and then issue a WD_RESET to promote re-generation of flag files. 
 
+----
 
+## Operational Requirements
+This is a placeholder for operational requirements. 
+
+#### OBC.OPS.FS.1
+Upon detecting FS_CRITICAL_ERR stdtelem_error_code, the ground crew will issue WIPE_AND_RESET command to the satellite after attempting to downlink data. 
