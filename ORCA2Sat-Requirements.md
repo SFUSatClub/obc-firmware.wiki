@@ -2,7 +2,11 @@
 
 This document outlines the design and implementation requirements of the OBC for ORCA2Sat. 
 
-Each requirement has an ID for tracking. Requirements can reference other requirements for clarity, but should stand on their own. Requirements should follow the [EARS syntax](https://aaltodoc.aalto.fi/bitstream/handle/123456789/12861/D5_uusitalo_eero_2012.pdf?sequence=1&isAllowed=y), which basically just means that they are concise, clear, and encapsulate only the required information to determine their scope. 
+Each requirement has an ID for tracking. Requirements are referred to as DRs, meaning "design requirements." Requirements can reference other requirements for clarity, but should stand on their own. Requirements should follow the [EARS syntax](https://aaltodoc.aalto.fi/bitstream/handle/123456789/12861/D5_uusitalo_eero_2012.pdf?sequence=1&isAllowed=y), which basically just means that they are concise, clear, and encapsulate only the required information to determine their scope. 
+
+To add an unknown item, please tag it as `todo:` and wrap with [ ].
+
+Conditions or signals can be defined as all caps such as `OFF_STATE` and can be used in requirements. They must have a DR that defines them. 
 
 -----
 
@@ -22,6 +26,13 @@ The RTC shall be provided with a backup power source good for at least 7 days of
 #### OBC.HW.RTC.4
 A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked.
 
+
+#### OBC.HW.RTC.5
+The RTC shall communicate with the OBC over an SPI interface. 
+
+#### OBC.HW.RTC.6
+The RTC shall have a customizable alarm with an ALERT pin that will go HIGH when the alarm triggers. The OBC will configure the alarm to generate the ALERT signal at some point (defined in seconds) in the future. The OBC can also cancel an alarm. 
+
 #### OBC.HW.FF.1
 The OBC shall conform to the UVIC backplane standard and will be a single blade. 
 
@@ -36,7 +47,30 @@ The following conditions will trigger entry into SAFE mode:
 - RTC time not incrementing
 - 
 
+
+-----
+
+### Low Power
+
+#### OBC.LP.1
+The OBC shall have a LOW_POWER state that suspends all substantial activity [todo: define this better] and places the MCU in a low power state with wakeup conditions that are consistent with OBC.LP.2.
+
+Note: this will probably use tickless idle
+
+#### OBC.LP.2
+The LOW_POWER state can be exited on the following conditions:
+- RTC ALERT 
+- Message received over the radio 
+
+#### OBC.LP.3
+The OBC shall utilize the FreeRTOS idle task hook to place itself in a lower power mode as frequently as possible. 
+
 ------
+
+### General Software
+#### OBC.SW.RTOS.1
+The OBC shall run FreeRTOS version 10. Unless a critical bug fix comes out, the version will not be upgraded during the life of the project. 
+
 
 ### Filesystem
 #### OBC.FS.1
