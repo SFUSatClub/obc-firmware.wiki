@@ -28,7 +28,7 @@ The RTC will start counting at 0 upon the first system power-on.
 The RTC shall be provided with a backup power source good for at least 7 days of backup power at the beginning of the mission. 
 
 #### OBC.HW.RTC.4
-A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked.
+A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked and RTC_ERROR will be invoked. 
 
 
 #### OBC.HW.RTC.5
@@ -107,6 +107,11 @@ The OBC shall run FreeRTOS version 10. Unless a critical bug fix comes out, the 
 #### OBC.SW.WD.1
 A task with maximum priority will be created to pet the external watchdog. It will be configured to run 2x as fast as the watchdog expires, nominally. This task can be suspended in an operation known as a WD_RESET.
 
+#### OBC.SW.RTC.1
+This is the RTC_ERROR condition. 
+
+If the RTC ceases to function, a 1 second timer shall be started and used to increment the epoch. This will be driven by a state machine in the RTC driver. The 1 second timer will be used to increment the onboard epoch instead of the hardware RTC until the RTC_ERROR condition is cleared from the ground. 
+
 #### OBC.SW.IF.1
 Interface drivers (CAN, SPI, I2C) shall be designed not to lock up. They must all have timeouts and report error codes if timeouts fail. All internal error registers will be checked in the driver functions. 
 
@@ -175,6 +180,12 @@ Upon receiving a command from the ground, a software timer shall be reset. The t
 
 #### OBC.CMD.FS.1
 WIPE_AND_RESET command shall completely erase all nonvolatile memory and then issue a WD_RESET to promote re-generation of flag files. 
+
+#### OBC.CMD.RTC.1
+The ability for the RTC_ERROR status flag to be cleared from the ground will be present. 
+
+#### OBC.CMD.RTC.2
+A command shall be provided to read the current RTC epoch, regardless of RTC_ERROR status. 
 
 ----
 
