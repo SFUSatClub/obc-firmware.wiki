@@ -1,10 +1,10 @@
 Many of the pins normally dedicated to peripherals can be coerced into GPIO mode. 
 
-1. In the HALCoGen tab for the peripheral, set its mode to GPIO. 
+1. In the HALCoGen tab for the peripheral, set the pin's mode to GPIO. 
 
 2. If applicable, appropriately mux the pin in the PINMUX tab. 
 
-3. For GPIO pins, you use the pointer `gioPORTA` in the GPIO functions, for example. Peripherals have a their own version of this. You can find it in `reg_<peripheral>.h`. For MIBSPI, these look like `mibspiPORTx`. 
+3. For GPIO pins, you use the pointer `gioPORTA` in the GPIO functions, for example. Peripherals have their own version of this. You can find it in `reg_<peripheral name>.h`. For MIBSPI, these look like `mibspiPORTx`. It's generally the lowercase peripheral name, followed by `PORTx`.
 
 4. Now that you have the correct pointer to the port, you need the right pin number. You can find these in the peripheral's section of the TRM, or by poking into the `<peripheral>Init` function. 
 
