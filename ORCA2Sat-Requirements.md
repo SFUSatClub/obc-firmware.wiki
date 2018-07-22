@@ -129,10 +129,10 @@ If upstream functions receive an error code from a driver, they must be able to 
 Note: the interval for these items should be the same so they can nicely go into one task. 
 
 #### OBC.SW.HCHK.1
-A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked and RTC_ERROR will be invoked. 
+A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked and RTC_ERROR will be invoked if state is STATE_READY.
 
 #### OBC.SW.HCHK.2
-Flag file entries will be checked for consistency against the OBC's onboard flag struct. If they are not the same, the mismatch shall be logged as an error and STATE_SAFE entered. This check will occur at [todo: interval].
+Flag file entries will be checked for consistency against the OBC's onboard flag struct. If they are not the same, the mismatch shall be logged as an error and STATE_SAFE entered if state is STATE_READY. This check will occur at [todo: interval].
 
 ---
 
