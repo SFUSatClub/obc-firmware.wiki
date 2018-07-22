@@ -22,13 +22,13 @@ The OBC will have enough nonvolatile storage to save 7 days of telemetry logs an
 The OBC will have a realtime clock with minimum 1 second resolution. 
 
 #### OBC.HW.RTC.2
-The RTC will start counting at 0 upon the first system power-on. 
+The RTC will start counting at 0 upon the first system power-on (shortly after deployment from the p-pod). 
 
 #### OBC.HW.RTC.3
 The RTC shall be provided with a backup power source good for at least 7 days of backup power at the beginning of the mission. 
 
 #### OBC.HW.RTC.4
-A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked and RTC_ERROR will be invoked. 
+[removed]
 
 
 #### OBC.HW.RTC.5
@@ -118,11 +118,23 @@ Interface drivers (CAN, SPI, I2C) shall be designed not to lock up. They must al
 #### OBC.SW.IF.2
 All interface drivers will be protected from multiple accesses by a FreeRTOS mutex. 
 
-
 #### OBC.SW.IF.3
 If upstream functions receive an error code from a driver, they must be able to continue operation. They shall log the error code and revert to default values. 
 
 ----
+
+
+### Health Checking
+
+Note: the interval for these items should be the same so they can nicely go into one task. 
+
+#### OBC.SW.HCHK.1
+A check every [todo: interval] will ensure that the RTC time is incrementing. If RTC is not incrementing, STATE_SAFE will be invoked and RTC_ERROR will be invoked. 
+
+#### OBC.SW.HCHK.2
+Flag file entries will be checked for consistency against the OBC's onboard flag struct. If they are not the same, the mismatch shall be logged as an error and STATE_SAFE entered. This check will occur at [todo: interval].
+
+---
 
 ### Filesystem
 #### OBC.FS.1
