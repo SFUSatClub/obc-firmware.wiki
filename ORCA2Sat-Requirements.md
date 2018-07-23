@@ -40,6 +40,13 @@ The RTC shall have a customizable alarm with an ALERT pin that will go HIGH when
 #### OBC.HW.FF.1
 The OBC shall conform to the UVIC backplane standard and will be a single blade. 
 
+
+#### OBC.HW.TST.1
+The OBC shall have a header with a way to disable/reset all onboard auxiliary hardware (Flash, temp, RTC). This will be used to test failure modes. 
+
+#### OBC.HW.I2C.1
+The OBC shall have a pin to hard-reset any device that communicates using I2C. 
+ 
 -----
 
 ### State Handling
@@ -167,6 +174,11 @@ If a filesystem operation does not succeed, it shall not be reattempted. An erro
 #### OBC.FS.11
 The number of failed filesystem operations will be logged. If it reaches 5 since last hard reset, an attempt will be made to log the error. Then a WD_RESET will be invoked. The stdtelem error code will be set to FS_CRITICAL_ERR. 
 
+#### OBC.FS.12
+If FS_CRITICAL_ERR is invoked, no any attempts by the onboard software to read/write to flash shall pass. This is so that the flash will not hang the system. Basically this means that the file system will have a state machine to moderate its usage. 
+
+#### OBC.FS.13
+There shall be a command to directly write invalid values into flash so as to corrupt the file system. In this case, smooth recovery is expected. 
 
 -----
 
