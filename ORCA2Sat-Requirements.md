@@ -66,11 +66,22 @@ State transition messages:
 0x02 - OBC temperature too high [READY- SAFE]
 0x03 - STATE_LOW_POWER alarm timeout [LOW_POWER - SAFE]
 
+
 #### OBC.STATE.SW.3
 A state transition will include:
 - suspending tasks that are not required in the state
 - logging the state entry time
 
+#### OBC.STATE.SW.4
+Upon receiving a transition message but before the state transition (the process of validating the transition message and suspending tasks), the state handler task shall take the following mutexes:
+
+- filesystem SPI mutex
+- i2c mutex
+- RTC mutex
+
+This will ensure that no tasks can take hold of the hardware just before they are suspended. It will also ensure the system is essentially idle before executing a state transition. 
+
+Once the transition is complete (the requisite tasks are suspended), the state handler task shall turn back the mutexes to control by the rest of the system. 
 
 #### OBC.STATE.SAFE.1
 This is the STATE_SAFE condition.
