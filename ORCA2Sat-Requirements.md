@@ -16,7 +16,7 @@ Design requirement IDs are H4, #### prefix.
 
 ### Hardware
 #### OBC.HW.MEM.1
-The OBC will have enough nonvolatile storage to save 7 days of telemetry logs and flags with 40 % magin.
+The OBC will have enough nonvolatile storage to save 7 days of telemetry logs and flags with 40 % margin.
 
 #### OBC.HW.RTC.1
 The OBC will have a realtime clock with minimum 1 second resolution. 
