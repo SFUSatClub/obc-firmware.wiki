@@ -51,6 +51,27 @@ The OBC shall have a pin to hard-reset any device that communicates using I2C.
 
 ### State Handling
 
+#### OBC.STATE.SW.1
+The state handler will be implemented as an RTOS task with moderately high priority. The state handler task will execute state transitions, but will not do the various checks involved in picking a state. 
+
+To switch state, any other task will send a state transition message to the state handler task via a FreeRTOS direct-to-task notification. 
+
+#### OBC.STATE.SW.2
+State transition messages will be sent directly to the state handler task for it to execute the state transitions. State transition messages will be logged unless they are [todo: don't try to log transition messages that result from filesystem problems]
+
+The state handler task will switch on the transition message and if appropriate, execute the state switch. If the transition message would result in a switch to the current state (such as OBC temperature transition while we're already in STATE_SAFE), simply log the message. 
+
+State transition messages:
+0x01 - OBC temperature too low [READY - SAFE]
+0x02 - OBC temperature too high [READY- SAFE]
+0x03 - STATE_LOW_POWER alarm timeout [LOW_POWER - SAFE]
+
+#### OBC.STATE.SW.3
+A state transition will include:
+- suspending tasks that are not required in the state
+- logging the state entry time
+
+
 #### OBC.STATE.SAFE.1
 This is the STATE_SAFE condition.
 The following conditions will trigger entry into SAFE mode:
