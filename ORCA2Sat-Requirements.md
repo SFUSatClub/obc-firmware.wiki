@@ -14,7 +14,7 @@ Design requirement IDs are H4, #### prefix.
 
 -----
 
-### Hardware
+## Hardware
 #### OBC.HW.MEM.1
 The OBC will have enough nonvolatile storage to save 7 days of telemetry logs and flags with 40 % margin.
 
@@ -49,30 +49,48 @@ The OBC shall have a pin to hard-reset any device that communicates using I2C.
  
 -----
 
-### State Handling
+## State Handling
 
 #### OBC.STATE.SW.1
-The state handler will be implemented as an RTOS task with moderately high priority. The state handler task will execute state transitions, but will not do the various checks involved in picking a state. 
+The state handler will be implemented as an RTOS task with moderately high priority. The state handler task will execute state transitions, and is triggered upon receiving a notification from any other part of the system that a transition should occur. 
 
 To switch state, any other task will send a state transition message to the state handler task via a FreeRTOS direct-to-task notification. 
 
 #### OBC.STATE.SW.2
+State transition messages will have a 8-bit identifier with the following format:
+
+[7] - if 1: state transition is enabled, if 0: state transition is disabled. Defaults to 1.
+[6:0] - transition message unique ID. Unique ID per transition source. 
+
+Only the lowest 7 bits will be sent to the state handler by tasks. The 8th bit will be stored with the ID in the state transition message table. By indexing this table with the state message ID, the enable/disable bit can be looked up by the state handler. 
+
+#### OBC.STATE.SW.3
 State transition messages will be sent directly to the state handler task for it to execute the state transitions. State transition messages will be logged unless they are [todo: don't try to log transition messages that result from filesystem problems]
 
 The state handler task will switch on the transition message and if appropriate, execute the state switch. If the transition message would result in a switch to the current state (such as OBC temperature transition while we're already in STATE_SAFE), simply log the message. 
 
-State transition messages:
+[todo: fill out the table]
+State transition message IDs:
 0x01 - OBC temperature too low [READY - SAFE]
 0x02 - OBC temperature too high [READY- SAFE]
 0x03 - STATE_LOW_POWER alarm timeout [LOW_POWER - SAFE]
 
 
 #### OBC.STATE.SW.3
+It shall be possible for state transition messages to be disabled via a command. This is to prevent infinite loops of automatic entry into a state. 
+
+Upon receiving a state transition message, the state handler task shall check that the message is not disabled message[7] = 0 = disabled. If the message is disabled, no state switch will occur. 
+
+#### OBC.STATE.SW.4
+The state transition source table shall be backed up in nonvolatile memory and periodically checked/refreshed with the one in RAM. State transitions shall use the copy in RAM. 
+
+
+#### OBC.STATE.SW.5
 A state transition will include:
 - suspending tasks that are not required in the state
 - logging the state entry time
 
-#### OBC.STATE.SW.4
+#### OBC.STATE.SW.6
 Upon receiving a transition message but before the state transition (the process of validating the transition message and suspending tasks), the state handler task shall take the following mutexes:
 
 - filesystem SPI mutex
@@ -119,6 +137,25 @@ STATE_SAFE can be exited into:
 This is the STATE_LOW_POWER condition. The following conditions will trigger entry into this state:
 - battery SoC below 30 %
 - command from the ground
+
+#### OBC.STATE.PAY.1
+Based on a scheduled command, the OBC shall enter STATE_PAYLOAD 15 seconds before the payload command is scheduled to execute. 
+
+#### OBC.STATE.PAY.2
+Upon entry into STATE_PAYLOAD, the OBC shall begin polling the RTC. When the epoch reaches the scheduled value, the OBC shall stop polling and execute the command. 
+
+#### OBC.STATE.PAY.3
+30 seconds prior to execution of the payload, payload handler shall suspend the following tasks:
+
+- [todo: which tasks to suspend?]
+
+send command (epoch 100)
+  |
+  | --------------------- (70 seconds - start suspending things)
+  | ---------------------------(85 seconds - STATE_PAYLOAD start polling RTC)
+  | ------------------------------------(execute payload)
+  | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 
 -----
 
