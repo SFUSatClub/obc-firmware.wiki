@@ -50,6 +50,11 @@ The OBC shall have a pin to hard-reset any device that communicates using I2C.
 -----
 
 ## State Handling
+The OBC maintains a state machine with 4 states:
+- STATE_SAFE: a well-defined mode where we're logging telemetry but not executing scheduled commands
+- STATE_READY: normal mode, OBC can execute time-tagged commands and switch to payload execution
+- STATE_PAYLOAD: only executing the payload. This state is only active for brief periods of time when the payload is executing a pass.
+- STATE_LOW_POWER: extended deep sleep to significantly reduce OBC power draw. 
 
 #### OBC.STATE.SW.1
 The state handler will be implemented as an RTOS task with moderately high priority. The state handler task will execute state transitions, and is triggered upon receiving a notification from any other part of the system that a transition should occur. 
