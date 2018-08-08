@@ -49,6 +49,7 @@ Maximum data rate into OBC: 400 bytes/second for 2 seconds during STATE_READY
 The OBC may disregard data from the payload if the data link or buffers become saturated. This will be logged on the OBC, but not communicated to the payload. 
 #### OBC.DC.PAY.4
 During activation of any payload, not all standard telemetry items can be expected to be logged
+[`todo: Depends on payload data requirements. May need to suspend everything if payload needs all of the resources available`]
 #### OBC.DC.PAY.5
 The OBC may decide to stop or deschedule execution of a payload sequence based on power requirements or entry into STATE_SAFE
 #### OBC.DC.PAY.6
@@ -60,12 +61,11 @@ During activation of the payload, no commands from the ground may be acknowledge
 ## Communication Interfaces 
 #### OBC.DC.COMMS.1
 All subsystems shall make every interface pin (I2C, SPI, GPIO) known to the OBC team before the bus layout is finalized. 
-- This shall include special requirements (interrupt capability, etc.)
+- This shall include special requirements (interrupt capability, reset line, etc.)
 #### OBC.DC.COMMS.2
 The OBC shall be the master on all communication interfaces (SPI, I2C,UART)
 #### OBC.DC.COMMS.3
-No devices shall transmit data to the OBC via I2C unless first prompted by the OBC with an I2C command to the device’s address
-- Pre-defined interrupt lines may be used as a doorbell for the OBC to initiate communications (example: RF RX interrupt)
+Pre-defined interrupt lines may be used as a doorbell for the OBC to initiate communications (example: RF RX interrupt)
 #### OBC.DC.COMMS.4
 All devices on the I2C bus chain shall provide a dedicated reset line to the OBC sufficient to reset their I2C hardware in the case of a bus lockup (likely a hard power reset)
 #### OBC.DC.COMMS.5
@@ -82,7 +82,7 @@ Two identical commands cannot be scheduled to run at the same time.
 #### OBC.DC.OPS.2
 Immediate commands are executed as soon as practical after they are received
 #### OBC.DC.OPS.3
-Until the RTC backup capacitor is fully charged, a consistently-incrementing epoch is not guaranteed.
+Until the RTC backup power source is fully charged, a consistently-incrementing epoch is not guaranteed.
 - This may manifest itself in strange telemetry timestamps and command execution
 #### OBC.DC.OPS.4
 Log files must be downlinked at least every 7 days to avoid data loss.
@@ -145,13 +145,13 @@ The OBC can exit STATE_SAFE into STATE_LOW_POWER on its own and maintain STATE_L
 Entry into STATE_READY from STATE_SAFE shall happen via a command from the ground.
 
 #### OBC.SR.RTC.2
-After the first 24 hours operation with the power system at a level sufficient to charge the RTC backup capacitor, the capacitor shall be sufficiently charged to provide 7 days of RTC operation. 
+After the first 24 hours operation with the power system at a level sufficient to charge the RTC backup power source, the power source shall be sufficiently charged to provide 7 days of RTC operation. 
 
 #### OBC.SR.PWR.1
 Upon request, the power system shall return data about the battery state of charge for the OBC
 - This data shall be sufficient for the OBC to calculate whether a particular operation (ex: payload execution) will place the power system at a dangerously low level
 #### OBC.SR.I2C.1
-All devices on the I2C bus chain shall have a unique address
+[Removed]
 #### OBC.SR.I2C.2
 All I2C-based devices shall provide two 0603 footprints for I2C pullup resistors on the SDA and SCL lines. 
  - The footprints shall be located very close to the chip. 
@@ -165,7 +165,7 @@ These requirements are intended to drive the design and implementation effort. T
 
 ## Hardware
 #### OBC.DR.HW.MEM.1
-The OBC will have enough nonvolatile storage to save 7 days of telemetry logs and flags with 40 % margin.
+The OBC will have enough nonvolatile storage to save 7 days of telemetry logs and flags with 40 % over provisioning. 
 
 #### OBC.DR.HW.RTC.1
 The OBC will have a realtime clock with 1 second resolution. 
@@ -246,7 +246,7 @@ State transition message IDs:
 0x05 - FS_ERROR condition [ANY - SAFE]
 0x06 - Command transition [SAFE - READY]
 
-#### OBC.DR.STATE.SW.3
+#### OBC.DR.STATE.SW.7
 It shall be possible for state transition messages to be disabled via a command. This is to prevent infinite loops of automatic entry into a state. 
 
 Upon receiving a state transition message, the state handler task shall check that the message is not disabled message[7] = 0 = disabled. If the message is disabled, no state switch will occur. 
@@ -254,7 +254,7 @@ Upon receiving a state transition message, the state handler task shall check th
 #### OBC.DR.STATE.SW.4
 The state transition source table shall be backed up in nonvolatile memory and periodically checked/refreshed with the one in RAM. State transitions shall use the copy in RAM. 
 
-
+[`todo: reconcile with transition table that's there currently`]
 #### OBC.DR.STATE.SW.5
 A state transition will include:
 - suspending tasks that are not required in the state
@@ -282,7 +282,7 @@ The following conditions will trigger entry into SAFE mode:
 - Exit STATE_LOW_POWER 
 
 #### OBC.DR.STATE.SAFE.2
-The STATE_SAFE condition is entered automatically upon WD reset or after any power cycle of the OBC. 
+[Removed]
 
 #### OBC.DR.STATE.SAFE.3
 In STATE_SAFE, the following tasks will run:
