@@ -76,3 +76,13 @@ uint32_t foo = 234;
 Globals should be initialized in an `init()` function, or they may be initialized at the top of the `.c` file. 
 
 ---
+
+## Typical #includes
+`#include "sys_common.h"` - gives you access to the integral types. 
+
+## Things you Should Never do
+**Use a function with the suffix `noMutex`** 
+
+Functions tagged `noMutex` are for use inside other functions that are themselves wrapped in a mutex or when mutexes are not available. There are two cases where this may happen:
+ - a function executing before the scheduler is started (uncommon)
+ - a function within something else that itself takes the mutex (common in low-level code)
