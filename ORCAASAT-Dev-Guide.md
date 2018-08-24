@@ -75,7 +75,10 @@ uint32_t foo = 234;
 
 Globals should be initialized in an `init()` function, or they may be initialized at the top of the `.c` file. 
 
----
+## Hardwaredefs
+The hardwaredefs file is used to map HALCoGEN-created peripheral names to our own names. This allows us to give a GPIO pin a descriptive name in our code, and then to easily change which port/pin it is connected to. This is useful for supporting different board revisions with #defines, instead of changing things deep in our code. 
+
+Please see `sfu_hardwaredefs.h` for example usage. 
 
 ## Typical #includes
 `#include "sys_common.h"` - gives you access to the integral types. 
