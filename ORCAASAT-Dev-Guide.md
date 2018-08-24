@@ -82,7 +82,7 @@ Please see `sfu_hardwaredefs.h` for example usage.
 
 **Guidance**
 
-When dealing with peripherals, create a descriptive name in `hardwaredefs` and assign it to the peripheral there. Use the descriptive name in your code, not the name that comes from HALCoGEN. Be sure to `#include "sfu_hwdefs.h"
+When dealing with peripherals, create a descriptive name in `hardwaredefs.h` and assign it to the peripheral there. Use the descriptive name in your code, not the name that comes from HALCoGEN. Be sure to `#include "sfu_hwdefs.h"`
 
 
 ## Typical #includes
