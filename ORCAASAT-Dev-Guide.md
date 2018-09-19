@@ -2,6 +2,13 @@
 This development guide outlines the software architecture and directories. It provides examples and templates to serve as a starting point during feature development. Since the core goal of the OBC firmware is reliability, all software must remain consistent with the information in this document. 
 
 
+## USB Issues
+**Computer will receive but not transmit to OBC**
+* We've seen this happen when the USB cable is plugged into a USB hub. Try without the hub. 
+
+**Can't send commands to OBC**
+* Windows doesn't use standard line endings. Ugh. Set the line endings to `\r\n` or `carriage return and newline` in your serial terminal app. The OBC expects these characters to be sent with the enter key to register a command, and they aren't the default on Windows. 
+
 ## Task Templates
 Template for periodic task
 Template for asynchronous task
