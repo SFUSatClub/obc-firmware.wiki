@@ -9,6 +9,10 @@ This development guide outlines the software architecture and directories. It pr
 **Can't send commands to OBC**
 * Windows doesn't use standard line endings. Ugh. Set the line endings to `\r\n` or `carriage return and newline` in your serial terminal app. The OBC expects these characters to be sent with the enter key to register a command, and they aren't the default on Windows. 
 
+## Prefetch entry ISR
+Sometimes the OBC will start up weird when debugging. Usually the debugger will show you being at the `prefetchEntry` ISR (although others can happen too). If this happens, mash the system reset and reset buttons in the CCS toolbar a few times. It should reset and bring you to the top of main. 
+
+
 ## Task Templates
 Template for periodic task
 Template for asynchronous task
