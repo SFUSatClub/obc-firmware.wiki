@@ -66,6 +66,34 @@ Functions that will be called all over the place: `put in header`
 
 Functions that are only used internally: `don't put in header`
 
+## Commenting Style
+
+Comment headers should be used to specify file name, creation date, author(s), description, and major sections within the code
+```
+/*******************************************************
+ * file_name.c
+ * 
+ * Created on: Sept 20, 2018 
+ *  Author(s): Richard.A + Steven.H 
+ * 
+ * This section is all about making the best comments
+ *
+ *******************************************************/
+```
+
+
+General comments should take the following form:
+```
+/**
+ * This is a great example of 
+ * a multi-line comment.
+ */
+```
+
+Inline comments should only be used to clarify exceptionally complex code and should take the following form:
+```
+// This is an amazing in-line comment.
+```
 
 ## Global Variables
 Global variables must be declared in the header file using the keyword `extern`. In the `.c` file, define or initialize the variable. More info: https://www.cprogramming.com/declare_vs_define.html
