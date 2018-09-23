@@ -79,12 +79,13 @@ For example, we may need to connect to the SPI port that supports the radio, and
 
 The hardwaredefs file may look like this:
 ```C
-// Board version 0.1
+// Only set for board version 1 build config
 #ifdef BOARD_VERSION_1
 #define RF_SPI_PORT       spiREG1
 #define blinky_GPIO_PORT  gioPORTA
 #define blinky_GPIO_PIN   2
 
+// Only set for board version 2 build config
 #ifdef BOARD_VERSION_2
 #define RF_SPI_PORT       spiREG5
 #define blinky_GPIO_PORT  gioPORTB
@@ -94,7 +95,7 @@ The hardwaredefs file may look like this:
 Our application code would use the names we defined, and they will be corrected back to the appropriate values depending on the build configuration (which will set the BOARD_VERSION_x define). 
 
 ```C
-#include "hwdefs.h"
+#include "hardwaredefs.h"
 spiSend(RF_SPI_PORT, "hello!");
 gioSetVal(blinky_GPIO_PORT, blinky_GPIO_PIN, 1);
 ```
