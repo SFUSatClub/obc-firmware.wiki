@@ -217,9 +217,7 @@ uint32_t foo = 234;
 Globals should be initialized in an `init()` function, or they may be initialized at the top of the `.c` file. 
 
 
-**Guidance**
 
-When dealing with peripherals, create a descriptive name in `hardwaredefs.h` and assign it to the peripheral there. Use the descriptive name in your code, not the name that comes from HALCoGEN. Be sure to `#include "sfu_hwdefs.h"`
 
 
 ## Typical #includes
