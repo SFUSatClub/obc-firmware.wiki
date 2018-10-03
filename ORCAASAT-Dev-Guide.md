@@ -229,3 +229,7 @@ Globals should be initialized in an `init()` function, or they may be initialize
 Functions tagged `noMutex` are for use inside other functions that are themselves wrapped in a mutex or when mutexes are not available. There are two cases where this may happen:
  - a function executing before the scheduler is started (uncommon)
  - a function within something else that itself takes the mutex (common in low-level code)
+
+
+## HALCoGEN files
+https://github.com/SFUSatClub/obc-firmware/wiki/HALCoGEN-Files-we-Modify
