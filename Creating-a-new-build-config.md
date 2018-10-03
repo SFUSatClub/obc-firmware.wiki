@@ -76,6 +76,12 @@ SECTIONS
 #endif
 ```
 
-**Note: ** You will need to place these mods in the user code sections of the linker command file, or they'll be wiped out next time HALCoGEN is used to regenerate code. Use creative `#ifdef` and `ifndef`-ing to disable the HALCoGEN-generated sections to ensure they are replaced with your own. Stubs are shown in the code listings above, but without the user sections split up. 
+**Note:** You will need to place these mods in the user code sections of the linker command file, or they'll be wiped out next time HALCoGEN is used to regenerate code. Use creative `#ifdef` and `#ifndef`-ing to disable the HALCoGEN-generated sections to ensure they are replaced with your own. Stubs are shown in the code listings above, but without the user sections split up. 
 
-7. Attempt to build. You may need to exclude some directories from the build (right click, "Exclude from build"). 
+7. Attempt to build. You may need to exclude some directories (such as old platform directories) from the build (right click, "Exclude from build"). If there are any old platforms still enabled, exclude them. 
+
+
+### Bonus Tips
+    - CCS can get weird when adding new files. It's a good idea to quit CCS and open it back up after you generate code from HALCoGEN the first time, making sure that old platforms are excluded from build. There have been issues where CCS wouldn't pick up the new files until it was restarted. 
+
+    You can check if it's working by finding a variable/function that is definitely present in the new and old HAL files, such as `gioSetBit()`. In the new HAL, find it, right click > "open declaration". When the header/c file opens, hover over its tab and the file path will appear. It's good if the correct platform directory is in the path, but if it's wrong, restart CCS and then double check it. 
