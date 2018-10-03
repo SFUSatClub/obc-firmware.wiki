@@ -82,6 +82,6 @@ SECTIONS
 
 
 ### Bonus Tips
-    - CCS can get weird when adding new files. It's a good idea to quit CCS and open it back up after you generate code from HALCoGEN the first time, making sure that old platforms are excluded from build. There have been issues where CCS wouldn't pick up the new files until it was restarted. 
+* CCS can get weird when adding new files. It's a good idea to quit CCS and open it back up after you generate code from HALCoGEN the first time, making sure that old platforms are excluded from build. There have been issues where CCS wouldn't pick up the new files until it was restarted. 
 
     You can check if it's working by finding a variable/function that is definitely present in the new and old HAL files, such as `gioSetBit()`. In the new HAL, find it, right click > "open declaration". When the header/c file opens, hover over its tab and the file path will appear. It's good if the correct platform directory is in the path, but if it's wrong, restart CCS and then double check it. 
