@@ -27,6 +27,55 @@ Build configurations
 
 6. Copy all of the RTOS files from a working config into the `source` directory of your new platform. Do the same for the includes. 
 
-7. TODO: linker command file
+7. Add a definition for `vApplicationStackOverflowHook()` in platform/`sys_main.c`. Copy useful definitions from a working `sys_main.c` into your fresh one. 
+
+8. Modify `sys_link.cmd`. This is the linker command file, and is used to reserve regions in the memory map for various purposes. By default, there is the interrupt vector table (which tells the CPU where the ISRs are located), but the RTOS should be allocated some protected space. 
+
+Below is a modified memory map section. The `KERNEL` and `KRAM` sections have been inserted. The lengths (for `KERNEL` and `KRAM`) below are likely fine for all implementations (they've been used by us for years), but take care to adjust the origins, which will change depending on how much RAM and flash your particular chip has. 
+```C
+#define IGNORE_HALCOGEN_MEMORY_MAP
+MEMORY
+{
+    VECTORS (X)  : origin=0x00000000 length=0x00000020
+    KERNEL  (RX) : origin=0x00000020 length=0x00008000
+    FLASH0  (RX) : origin=0x00008020 length=0x0013FFE0
+    STACKS  (RW) : origin=0x08000000 length=0x00001500
+    KRAM    (RW) : origin=0x08001500 length=0x00000800
+    RAM     (RW) : origin=(0x08001500+0x00000800) length=(0x0002EB00-0x00000800)
+}
+
+#ifndef IGNORE_HALCOGEN_MEMORY_MAP
+// Default memory map code is here
+#endif
+```
+
+Similarly, the `SECTIONS` part of the linker command file needs to be modified. You can probably just copy and paste this one in. 
+```C
+#define IGNORE_HALCOGEN_SECTIONS_CONFIG
+
+SECTIONS
+{
+    .intvecs : {} > VECTORS
+    /* FreeRTOS Kernel in protected region of Flash */
+    .kernelTEXT   : {} > KERNEL
+    .cinit        : {} > KERNEL
+    .pinit        : {} > KERNEL
+    /* Rest of code to user mode flash region */
+    .text         : {} > FLASH0
+    .const        : {} > FLASH0
+    /* FreeRTOS Kernel data in protected region of RAM */
+    .kernelBSS    : {} > KRAM
+    .kernelHEAP   : {} > RAM
+    .bss          : {} > RAM
+    .data         : {} > RAM
+    .sysmem  	  : {} > RAM // RA: added to get rid of warning. If we run into issues, investigate what this does
+}
+
+#ifndef IGNORE_HALCOGEN_SECTIONS_CONFIG
+// Default sections code is here
+#endif
+```
+
+**Note: ** You will need to place these mods in the user code sections of the linker command file, or they'll be wiped out next time HALCoGEN is used to regenerate code. Use creative `#ifdef` and `ifndef`-ing to disable the HALCoGEN-generated sections to ensure they are replaced with your own. Stubs are shown in the code listings above, but without the user sections split up. 
 
 7. Attempt to build. You may need to exclude some directories from the build (right click, "Exclude from build"). 
