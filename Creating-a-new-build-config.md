@@ -25,7 +25,8 @@ Build configurations
         - Data formats and transfer groups for SPI and MIBSPI peripherals
         - Pulls/output enables on GIOs (and peripheral pins in GIO mode)
 
-6. Copy all of the RTOS files from a working config into the `source` directory of your new platform. 
+6. Copy all of the RTOS files from a working config into the `source` directory of your new platform. Do the same for the includes. 
+
 7. TODO: linker command file
 
 7. Attempt to build. You may need to exclude some directories from the build (right click, "Exclude from build"). 
