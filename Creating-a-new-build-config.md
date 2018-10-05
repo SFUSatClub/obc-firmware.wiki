@@ -14,7 +14,7 @@ Build configurations
 
     - Select the right chip and a default debug connection in the CCS General section
     - Adjust *CCS Build/ARM Compiler/Include Options* settings to include the appropriate platform directory for the build config
-    - In *CCS Build/ARM Compiler/Predefined Symbols*, remove the old symbol from the build config you based the new one on. Add a new one that's appropriately named: `PLATFORM_BOARD_VERSION`. This will be used in hwdefs.h and such. 
+    - In *CCS Build/ARM Compiler/Predefined Symbols*, remove the old symbol from the build config you based the new one on. Add a new one that's appropriately named: `PLATFORM_BOARD_VERSION`. This will be used in the hardwaredefs file. 
 
 5. If you have a HALCoGEN file that's reasonably close to what the new board needs, go ahead and make the manual edits and regenerate code. If you're bringing up a new chip, here's the procedure for a clean sheet HALCoGEN file:
     - Screenshot any useful sections from an old HALCoGEN file
@@ -78,7 +78,9 @@ SECTIONS
 
 **Note:** You will need to place these mods in the user code sections of the linker command file, or they'll be wiped out next time HALCoGEN is used to regenerate code. Use creative `#ifdef` and `#ifndef`-ing to disable the HALCoGEN-generated sections to ensure they are replaced with your own. Stubs are shown in the code listings above, but without the user sections split up. 
 
-7. Attempt to build. You may need to exclude some directories (such as old platform directories) from the build (right click, "Exclude from build"). If there are any old platforms still enabled, exclude them. 
+9. Add a `platform_x_hardwaredefs.h` file for the new build configuration. Base it off an existing one, and be sure to add a section to enable it in the main `obc_hardwaredefs.h` file. 
+
+10. Attempt to build. You may need to exclude some directories (such as old platform directories) from the build (right click, "Exclude from build"). If there are any old platforms still enabled, exclude them. 
 
 
 ### Bonus Tips
